@@ -1,119 +1,119 @@
 //
-// Copyright (C) 2026 The PenguinOS Project
+// Copyright (C) 2026 The PredatorOS Project
 // SPDX-License-Identifier: Apache-2.0
 //
 
 android_library_import {
-    name: "PenguinLaboratory-common-18.10.0",
+    name: "PredatorWings-common-18.10.0",
     aars: ["libs/common-18.10.0.aar"],
     sdk_version: "current",
     min_sdk_version: "21",
 }
 
 java_import {
-    name: "PenguinLaboratory-firebase-annotations-16.0.0",
+    name: "PredatorWings-firebase-annotations-16.0.0",
     jars: ["libs/firebase-annotations-16.0.0.jar"],
     sdk_version: "current",
 }
 
 android_library_import {
-    name: "PenguinLaboratory-firebase-components-16.1.0",
+    name: "PredatorWings-firebase-components-16.1.0",
     aars: ["libs/firebase-components-16.1.0.aar"],
     sdk_version: "current",
     min_sdk_version: "21",
 }
 
 java_import {
-    name: "PenguinLaboratory-firebase-encoders-16.1.0",
+    name: "PredatorWings-firebase-encoders-16.1.0",
     jars: ["libs/firebase-encoders-16.1.0.jar"],
     sdk_version: "current",
 }
 
 android_library_import {
-    name: "PenguinLaboratory-firebase-encoders-json-17.1.0",
+    name: "PredatorWings-firebase-encoders-json-17.1.0",
     aars: ["libs/firebase-encoders-json-17.1.0.aar"],
     sdk_version: "current",
     min_sdk_version: "21",
 }
 
 android_library_import {
-    name: "PenguinLaboratory-image-1.0.0-beta1",
+    name: "PredatorWings-image-1.0.0-beta1",
     aars: ["libs/image-1.0.0-beta1.aar"],
     sdk_version: "current",
     min_sdk_version: "21",
 }
 
 java_import {
-    name: "PenguinLaboratory-javax.inject-1",
+    name: "PredatorWings-javax.inject-1",
     jars: ["libs/javax.inject-1.jar"],
     sdk_version: "current",
 }
 
 android_library_import {
-    name: "PenguinLaboratory-play-services-base-18.1.0",
+    name: "PredatorWings-play-services-base-18.1.0",
     aars: ["libs/play-services-base-18.1.0.aar"],
     sdk_version: "current",
     min_sdk_version: "21",
 }
 
 android_library_import {
-    name: "PenguinLaboratory-play-services-basement-18.1.0",
+    name: "PredatorWings-play-services-basement-18.1.0",
     aars: ["libs/play-services-basement-18.1.0.aar"],
     sdk_version: "current",
     min_sdk_version: "21",
 }
 
 android_library_import {
-    name: "PenguinLaboratory-play-services-mlkit-subject-segmentation-16.0.0-beta1",
+    name: "PredatorWings-play-services-mlkit-subject-segmentation-16.0.0-beta1",
     aars: ["libs/play-services-mlkit-subject-segmentation-16.0.0-beta1.aar"],
     sdk_version: "current",
     min_sdk_version: "21",
 }
 
 android_library_import {
-    name: "PenguinLaboratory-play-services-tasks-18.0.2",
+    name: "PredatorWings-play-services-tasks-18.0.2",
     aars: ["libs/play-services-tasks-18.0.2.aar"],
     sdk_version: "current",
     min_sdk_version: "21",
 }
 
 android_library_import {
-    name: "PenguinLaboratory-transport-api-2.2.1",
+    name: "PredatorWings-transport-api-2.2.1",
     aars: ["libs/transport-api-2.2.1.aar"],
     sdk_version: "current",
     min_sdk_version: "21",
 }
 
 android_library_import {
-    name: "PenguinLaboratory-transport-backend-cct-2.3.3",
+    name: "PredatorWings-transport-backend-cct-2.3.3",
     aars: ["libs/transport-backend-cct-2.3.3.aar"],
     sdk_version: "current",
     min_sdk_version: "21",
 }
 
 android_library_import {
-    name: "PenguinLaboratory-transport-runtime-2.2.6",
+    name: "PredatorWings-transport-runtime-2.2.6",
     aars: ["libs/transport-runtime-2.2.6.aar"],
     sdk_version: "current",
     min_sdk_version: "21",
 }
 
 android_library_import {
-    name: "PenguinLaboratory-vision-common-17.3.0",
+    name: "PredatorWings-vision-common-17.3.0",
     aars: ["libs/vision-common-17.3.0.aar"],
     sdk_version: "current",
     min_sdk_version: "21",
 }
 
 android_library_import {
-    name: "PenguinLaboratory-vision-interfaces-16.3.0",
+    name: "PredatorWings-vision-interfaces-16.3.0",
     aars: ["libs/vision-interfaces-16.3.0.aar"],
     sdk_version: "current",
     min_sdk_version: "21",
 }
 
 android_app {
-    name: "PenguinLaboratory",
+    name: "PredatorWings",
 
     srcs: [
         "src/**/*.java",
@@ -122,22 +122,22 @@ android_app {
     resource_dirs: ["res"],
 
     static_libs: [
-        "PenguinLaboratory-common-18.10.0",
-        "PenguinLaboratory-firebase-annotations-16.0.0",
-        "PenguinLaboratory-firebase-components-16.1.0",
-        "PenguinLaboratory-firebase-encoders-16.1.0",
-        "PenguinLaboratory-firebase-encoders-json-17.1.0",
-        "PenguinLaboratory-image-1.0.0-beta1",
-        "PenguinLaboratory-javax.inject-1",
-        "PenguinLaboratory-play-services-base-18.1.0",
-        "PenguinLaboratory-play-services-basement-18.1.0",
-        "PenguinLaboratory-play-services-mlkit-subject-segmentation-16.0.0-beta1",
-        "PenguinLaboratory-play-services-tasks-18.0.2",
-        "PenguinLaboratory-transport-api-2.2.1",
-        "PenguinLaboratory-transport-backend-cct-2.3.3",
-        "PenguinLaboratory-transport-runtime-2.2.6",
-        "PenguinLaboratory-vision-common-17.3.0",
-        "PenguinLaboratory-vision-interfaces-16.3.0",
+        "PredatorWings-common-18.10.0",
+        "PredatorWings-firebase-annotations-16.0.0",
+        "PredatorWings-firebase-components-16.1.0",
+        "PredatorWings-firebase-encoders-16.1.0",
+        "PredatorWings-firebase-encoders-json-17.1.0",
+        "PredatorWings-image-1.0.0-beta1",
+        "PredatorWings-javax.inject-1",
+        "PredatorWings-play-services-base-18.1.0",
+        "PredatorWings-play-services-basement-18.1.0",
+        "PredatorWings-play-services-mlkit-subject-segmentation-16.0.0-beta1",
+        "PredatorWings-play-services-tasks-18.0.2",
+        "PredatorWings-transport-api-2.2.1",
+        "PredatorWings-transport-backend-cct-2.3.3",
+        "PredatorWings-transport-runtime-2.2.6",
+        "PredatorWings-vision-common-17.3.0",
+        "PredatorWings-vision-interfaces-16.3.0",
         "androidx.activity_activity-compose",
         "androidx.annotation_annotation",
         "androidx.appcompat_appcompat",
@@ -161,7 +161,7 @@ android_app {
     system_ext_specific: true,
     // For WRITE_SECURE_SETTINGS, which DeX's switches need
     privileged: true,
-    required: ["privapp_permissions_com.penguin.laboratory"],
+    required: ["privapp_permissions_com.predator.wings"],
 
     // ML Kit and Play services resolve their components by reflection
     optimize: {
@@ -170,8 +170,8 @@ android_app {
 }
 
 prebuilt_etc {
-    name: "privapp_permissions_com.penguin.laboratory",
-    src: "privapp_permissions_com.penguin.laboratory.xml",
+    name: "privapp_permissions_com.predator.wings",
+    src: "privapp_permissions_com.predator.wings.xml",
     sub_dir: "permissions",
     system_ext_specific: true,
 }

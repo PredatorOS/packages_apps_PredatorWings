@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-     Copyright (C) 2026 The PenguinOS Project
+     Copyright (C) 2026 The PredatorOS Project
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
-    <string name="laboratory_title">Penguin Laboratory</string>
-    <string name="laboratory_summary">Experiments for your lock screen and notifications</string>
+    <string name="predator_os_name" translatable="false">PredatorOS</string>
+    <string name="laboratory_title">PredatorWings</string>
+    <string name="laboratory_summary">Visual styles, status bar, lock screen, and system tweaks</string>
     <string name="edge_lighting_entry_summary">Rain a photo\'s subject across the screen on notifications</string>
     <string name="edge_lighting_title">Edge lighting</string>
     <string name="edge_lighting_summary">Rain a photo\'s subject across the screen when a notification arrives</string>
@@ -148,7 +149,7 @@
     <string name="dex_control_centre_summary">The status bar opens quick controls instead of the notification shade</string>
     <string name="dex_touchpad">Phone as touchpad</string>
     <string name="dex_touchpad_summary">Offer to move the desktop\'s pointer from your phone</string>
-    <string name="dex_pc_hint">On a Windows PC, turn on USB debugging and open the PenguinOS DeX app.</string>
+    <string name="dex_pc_hint">On a Windows PC, turn on USB debugging and open the PredatorOS DeX app.</string>
 
     <!-- Liquid Glass -->
     <string name="liquid_glass_title">Liquid Glass</string>
@@ -186,7 +187,7 @@
     <string name="styles_default">Default</string>
     <string name="styles_qs_title">Quick Settings</string>
     <string name="styles_qs_style">Style</string>
-    <string name="styles_qs_penguin">Penguin</string>
+    <string name="styles_qs_penguin">Predator</string>
     <string name="styles_qs_myui">MyUI</string>
     <string name="styles_qs_harmony">HarmonyOS</string>
     <string name="styles_qs_coloros" translatable="false">ColorOS</string>
@@ -202,7 +203,7 @@
     <string name="styles_volume_oneui">One UI</string>
     <string name="styles_volume_myui">MyUI</string>
     <string name="styles_power_title">Power menu</string>
-    <string name="styles_power_penguin">Penguin</string>
+    <string name="styles_power_penguin">Predator</string>
     <string name="styles_power_ios">iOS</string>
     <string name="styles_udfps_title">Fingerprint</string>
     <string name="styles_udfps_icon">Fingerprint icon</string>

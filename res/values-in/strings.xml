@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 The PredatorOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="laboratory_title">PredatorWings</string>
+    <string name="laboratory_summary">Gaya visual, bilah status, layar kunci, dan kustomisasi sistem</string>
+    <string name="tab_originals">Apex</string>
+    <string name="tab_status">Status</string>
+    <string name="tab_status_title">Bilah status &amp; panel</string>
+    <string name="tab_lock">Kunci</string>
+    <string name="tab_lock_title">Layar kunci</string>
+    <string name="tab_gestures">Gestur</string>
+    <string name="tab_gestures_title">Gestur &amp; tombol</string>
+    <string name="tab_sound">Suara</string>
+    <string name="tab_sound_title">Suara &amp; getar</string>
+    <string name="tab_system">Sistem</string>
+    <string name="tab_system_title">Layar &amp; sistem</string>
+    <string name="tab_about">Tentang</string>
+    <string name="tab_about_title">Tentang PredatorOS</string>
+    <string name="about_subtitle">Detail build dan tautan proyek</string>
+    <string name="about_hero_tagline">Dirancang untuk kecepatan, kejernihan, dan kendali penuh</string>
+    <string name="about_section_system">Informasi sistem</string>
+    <string name="about_section_links">Proyek &amp; pembaruan</string>
+    <string name="about_version_label">Versi PredatorOS</string>
+    <string name="about_codename_label">Nama kode</string>
+    <string name="about_build_type_label">Tipe build</string>
+    <string name="about_maintainer_label">Maintainer</string>
+    <string name="about_device_label">Perangkat</string>
+    <string name="about_build_date_label">Tanggal build</string>
+    <string name="about_security_patch_label">Patch keamanan</string>
+    <string name="about_kernel_label">Kernel</string>
+    <string name="about_github_title">PredatorOS di GitHub</string>
+    <string name="about_ota_title">OTA &amp; catatan rilis</string>
+    <string name="about_unknown">Tidak diketahui</string>
+    <string name="tab_expand">Tampilkan semua tab</string>
+</resources>

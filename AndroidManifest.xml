@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-     Copyright (C) 2026 The PenguinOS Project
+     Copyright (C) 2026 The PredatorOS Project
      SPDX-License-Identifier: Apache-2.0
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.penguin.laboratory">
+    package="com.predator.wings">
 
     <uses-permission android:name="android.permission.SET_WALLPAPER" />
     <!-- DeX's switches are secure settings the framework and SystemUI read -->
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
-    <!-- The tabs write PenguinOS keys in Settings.System too -->
+    <!-- The tabs write PredatorOS keys in Settings.System too -->
     <uses-permission android:name="android.permission.WRITE_SETTINGS" />
 
     <!-- The tab bar list offers every launchable app that has shown a bar -->
@@ -24,7 +24,7 @@
 
     <application
         android:label="@string/laboratory_title"
-        android:icon="@drawable/ic_laboratory"
+        android:icon="@drawable/ic_wings_logo"
         android:allowBackup="false"
         android:defaultToDeviceProtectedStorage="true"
         android:directBootAware="true"
@@ -83,10 +83,16 @@
             android:theme="@style/Theme.Laboratory" />
 
         <activity
-            android:name=".LaboratoryActivity"
+            android:name=".WingsActivity"
             android:exported="true"
+            android:launchMode="singleTop"
             android:label="@string/laboratory_title"
-            android:theme="@style/Theme.Laboratory" />
+            android:theme="@style/Theme.Laboratory">
+            <intent-filter>
+                <action android:name="com.predator.wings.MAIN" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
 
         <activity
             android:name=".edgelighting.EdgeLightingActivity"
@@ -125,14 +131,14 @@
             android:name=".glass.TabBarSeenReceiver"
             android:exported="true">
             <intent-filter>
-                <action android:name="com.penguin.laboratory.action.TAB_BAR_SEEN" />
+                <action android:name="com.predator.wings.action.TAB_BAR_SEEN" />
             </intent-filter>
         </receiver>
 
         <!-- SystemUI reads the edge lighting style and images from here while dozing -->
         <provider
             android:name=".edgelighting.EdgeLightingProvider"
-            android:authorities="com.penguin.laboratory.provider"
+            android:authorities="com.predator.wings.provider"
             android:directBootAware="true"
             android:exported="true"
             android:readPermission="android.permission.STATUS_BAR_SERVICE" />

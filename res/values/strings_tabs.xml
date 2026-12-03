@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-     Copyright (C) 2026 The PenguinOS Project
+     Copyright (C) 2026 The PredatorOS Project
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
-    <!-- Tab bar. One short word each so six fit. -->
-    <string name="tab_originals">Originals</string>
+    <!-- Tab bar. Short labels so every bubble tab fits cleanly. -->
+    <string name="tab_originals">Apex</string>
     <string name="tab_status">Status</string>
     <string name="tab_status_title">Status bar &amp; shade</string>
     <string name="tab_lock">Lock</string>
@@ -16,6 +16,23 @@
     <string name="tab_sound_title">Sound &amp; haptics</string>
     <string name="tab_system">System</string>
     <string name="tab_system_title">Display &amp; system</string>
+    <string name="tab_about">About</string>
+    <string name="tab_about_title">About PredatorOS</string>
+    <string name="about_subtitle">Build details and project links</string>
+    <string name="about_hero_tagline">Crafted for speed, clarity, and total control</string>
+    <string name="about_section_system">System information</string>
+    <string name="about_section_links">Project &amp; updates</string>
+    <string name="about_version_label">PredatorOS version</string>
+    <string name="about_codename_label">Codename</string>
+    <string name="about_build_type_label">Build type</string>
+    <string name="about_maintainer_label">Maintainer</string>
+    <string name="about_device_label">Device</string>
+    <string name="about_build_date_label">Build date</string>
+    <string name="about_security_patch_label">Security patch</string>
+    <string name="about_kernel_label">Kernel</string>
+    <string name="about_github_title">PredatorOS on GitHub</string>
+    <string name="about_ota_title">OTA &amp; release highlights</string>
+    <string name="about_unknown">Unknown</string>
     <string name="tab_expand">Show all tabs</string>
     <string name="tab_link_missing">This page isn\'t available in this version of Settings</string>
 
