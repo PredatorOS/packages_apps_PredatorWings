@@ -6,21 +6,30 @@
 <resources>
     <string name="laboratory_title">PredatorWings</string>
     <string name="laboratory_summary">Gaya visual, bilah status, layar kunci, dan kustomisasi sistem</string>
-    <string name="tab_originals">Apex</string>
+
+    <!-- Top category rail & page headers -->
+    <string name="tab_originals">Beranda</string>
+    <string name="tab_originals_subtitle">Studio visual, efek &amp; kategori cepat</string>
     <string name="tab_status">Status</string>
     <string name="tab_status_title">Bilah status &amp; panel</string>
+    <string name="tab_status_subtitle">Ikon, baterai, Dynamic Island &amp; notifikasi</string>
     <string name="tab_lock">Kunci</string>
     <string name="tab_lock_title">Layar kunci</string>
+    <string name="tab_lock_subtitle">Jam, sampul media, kedalaman &amp; keamanan</string>
     <string name="tab_gestures">Gestur</string>
     <string name="tab_gestures_title">Gestur &amp; tombol</string>
+    <string name="tab_gestures_subtitle">Navigasi, gestur layar mati &amp; tombol daya</string>
     <string name="tab_sound">Suara</string>
     <string name="tab_sound_title">Suara &amp; getar</string>
+    <string name="tab_sound_subtitle">Volume per aplikasi, multi-audio &amp; getaran</string>
     <string name="tab_system">Sistem</string>
     <string name="tab_system_title">Layar &amp; sistem</string>
+    <string name="tab_system_subtitle">Tema, layar, baterai, performa &amp; spoofing</string>
     <string name="tab_about">Tentang</string>
     <string name="tab_about_title">Tentang PredatorOS</string>
-    <string name="about_subtitle">Detail build dan tautan proyek</string>
+    <string name="about_subtitle">Ringkasan build dan tautan proyek</string>
     <string name="about_hero_tagline">Dirancang untuk kecepatan, kejernihan, dan kendali penuh</string>
+    <string name="about_section_snapshot">Ringkasan build</string>
     <string name="about_section_system">Informasi sistem</string>
     <string name="about_section_links">Proyek &amp; pembaruan</string>
     <string name="about_version_label">Versi PredatorOS</string>
@@ -31,8 +40,41 @@
     <string name="about_build_date_label">Tanggal build</string>
     <string name="about_security_patch_label">Patch keamanan</string>
     <string name="about_kernel_label">Kernel</string>
-    <string name="about_github_title">PredatorOS di GitHub</string>
-    <string name="about_ota_title">OTA &amp; catatan rilis</string>
+    <string name="about_github_title">GitHub</string>
+    <string name="about_github_subtitle">Kode sumber &amp; repo</string>
+    <string name="about_ota_title">Rilis OTA</string>
+    <string name="about_ota_subtitle">Pembaruan &amp; changelog</string>
     <string name="about_unknown">Tidak diketahui</string>
     <string name="tab_expand">Tampilkan semua tab</string>
+
+    <!-- PredatorWings Bento Hub -->
+    <string name="wings_back_desc">Kembali</string>
+    <string name="wings_hero_idle">Semua modul siap dikustomisasi sesuai gayamu</string>
+    <plurals name="wings_hero_active_count">
+        <item quantity="other">%d modul studio aktif</item>
+    </plurals>
+    <plurals name="wings_section_count">
+        <item quantity="other">%d grup</item>
+    </plurals>
+    <plurals name="wings_toggle_active_count">
+        <item quantity="other">%d aktif</item>
+    </plurals>
+    <plurals name="wings_scene_count">
+        <item quantity="other">%d scene</item>
+    </plurals>
+    <string name="wings_none">Kosong</string>
+    <string name="wings_section_visual_studio">Studio visual</string>
+    <string name="wings_section_effects_workspace">Efek &amp; ruang kerja</string>
+    <string name="wings_section_categories">Kategori cepat</string>
+    <string name="wings_tile_styles_summary">Tampilan Quick Settings, volume &amp; menu daya</string>
+    <string name="wings_tile_glass_summary">Efek refraksi kaca &amp; bilah transparan</string>
+    <string name="wings_tile_cos_summary">Animasi pegas &amp; panel gaya ColorOS</string>
+    <string name="wings_tile_wonderland_summary">Wallpaper berlapis efek gerak 3D</string>
+    <string name="wings_tile_edge_summary">Efek subjek &amp; kilau saat notifikasi masuk</string>
+    <string name="wings_tile_dex_summary">Mode desktop di layar eksternal atau PC</string>
+    <string name="wings_tile_experiments_summary">Fitur eksperimen layar kunci, UI &amp; rendering</string>
+    <string name="wings_about_quick_summary">Versi &amp; info build</string>
+    <string name="laboratory_status_on">Aktif</string>
+    <string name="laboratory_status_off">Nonaktif</string>
+    <string name="styles_default">Bawaan</string>
 </resources>

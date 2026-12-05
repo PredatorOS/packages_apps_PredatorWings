@@ -8,14 +8,17 @@
 package com.predator.wings.ui
 
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonGroupDefaults
@@ -59,9 +62,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.graphics.shapes.Morph
 import androidx.graphics.shapes.RoundedPolygon
 import com.predator.wings.R
@@ -111,15 +116,26 @@ fun rememberMorphShape(from: RoundedPolygon, to: RoundedPolygon, selected: Boole
     return remember(morph, progress) { MorphShape(morph, progress) }
 }
 
-/** A label above a group, in the accent colour so groups are easy to find. */
+/** PredatorOS tracked uppercase section header with a vertical primary accent bar. */
 @Composable
 fun SectionHeader(text: String, modifier: Modifier = Modifier) {
-    Text(
-        text,
-        style = MaterialTheme.typography.titleSmallEmphasized,
-        color = MaterialTheme.colorScheme.primary,
-        modifier = modifier.padding(start = 16.dp, top = 24.dp, bottom = 8.dp),
-    )
+    Row(
+        modifier = modifier.padding(start = 8.dp, top = 20.dp, bottom = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            Modifier.size(width = 3.dp, height = 13.dp)
+                .background(MaterialTheme.colorScheme.primary, RoundedCornerShape(50))
+        )
+        Spacer(Modifier.width(8.dp))
+        Text(
+            text = text.uppercase(),
+            fontSize = 11.5.sp,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = 1.1.sp,
+            color = MaterialTheme.colorScheme.primary,
+        )
+    }
 }
 
 /** Stacks segmented list items with the segmented gap, so they read as one group. */
@@ -144,12 +160,29 @@ fun SwitchItem(
     icon: Int? = null,
     enabled: Boolean = true,
 ) {
+    val active = checked && enabled
     SegmentedListItem(
         checked = checked,
         onCheckedChange = onCheckedChange,
         shapes = ListItemDefaults.segmentedShapes(index, count),
         enabled = enabled,
-        leadingContent = icon?.let { { Icon(painterResource(it), contentDescription = null) } },
+        leadingContent =
+            icon?.let {
+                {
+                    PredatorSquircleIcon(
+                        icon = it,
+                        containerColor =
+                            if (active) MaterialTheme.colorScheme.primaryContainer
+                            else MaterialTheme.colorScheme.surfaceContainerHigh,
+                        contentColor =
+                            if (active) MaterialTheme.colorScheme.onPrimaryContainer
+                            else MaterialTheme.colorScheme.onSurfaceVariant,
+                        size = 36.dp,
+                        iconSize = 19.dp,
+                        cornerRadius = 11.dp,
+                    )
+                }
+            },
         supportingContent = supporting?.let { { Text(it) } },
         trailingContent = { Switch(checked = checked, onCheckedChange = null, enabled = enabled) },
     ) {
@@ -344,7 +377,19 @@ fun <T> DropdownItem(
             enabled = enabled,
             modifier =
                 Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, enabled),
-            leadingContent = icon?.let { { Icon(painterResource(it), contentDescription = null) } },
+            leadingContent =
+                icon?.let {
+                    {
+                        PredatorSquircleIcon(
+                            icon = it,
+                            containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                            contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                            size = 36.dp,
+                            iconSize = 19.dp,
+                            cornerRadius = 11.dp,
+                        )
+                    }
+                },
             supportingContent = { Text(supporting ?: label(selected)) },
             trailingContent = { ExposedDropdownMenuDefaults.TrailingIcon(expanded && enabled) },
         ) {

@@ -92,11 +92,12 @@ class LabSection(
 class LabTab(
     @StringRes val label: Int,
     @StringRes val title: Int,
+    @StringRes val subtitle: Int,
     @DrawableRes val icon: Int,
     val sections: List<LabSection>,
 )
 
-/** The tabs after Originals, holding the PredatorOS options that used to be spread over Settings. */
+/** The tabs after Hub, holding the PredatorOS options organized by category. */
 object LabTabs {
     private const val S = "com.android.settings"
 
@@ -105,6 +106,7 @@ object LabTabs {
             LabTab(
                 R.string.tab_status,
                 R.string.tab_status_title,
+                R.string.tab_status_subtitle,
                 R.drawable.materialsymbols_ic_top_panel_open_rounded_filled,
                 listOf(
                     LabSection(
@@ -250,6 +252,7 @@ object LabTabs {
             LabTab(
                 R.string.tab_lock,
                 R.string.tab_lock_title,
+                R.string.tab_lock_subtitle,
                 R.drawable.materialsymbols_ic_lock_rounded_filled,
                 listOf(
                     LabSection(
@@ -372,6 +375,7 @@ object LabTabs {
             LabTab(
                 R.string.tab_gestures,
                 R.string.tab_gestures_title,
+                R.string.tab_gestures_subtitle,
                 R.drawable.materialsymbols_ic_swipe_rounded_filled,
                 listOf(
                     LabSection(
@@ -486,6 +490,7 @@ object LabTabs {
             LabTab(
                 R.string.tab_sound,
                 R.string.tab_sound_title,
+                R.string.tab_sound_subtitle,
                 R.drawable.materialsymbols_ic_graphic_eq_rounded_filled,
                 listOf(
                     LabSection(
@@ -564,6 +569,7 @@ object LabTabs {
             LabTab(
                 R.string.tab_system,
                 R.string.tab_system_title,
+                R.string.tab_system_subtitle,
                 R.drawable.materialsymbols_ic_display_settings_rounded_filled,
                 listOf(
                     LabSection(

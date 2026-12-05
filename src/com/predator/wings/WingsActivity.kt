@@ -1,5 +1,4 @@
 /*
- * Copyright (C) 2026 The PenguinOS Project
  * Copyright (C) 2026 The PredatorOS Project
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -14,8 +13,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.core.spring
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -36,13 +34,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LargeFlexibleTopAppBar
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -53,17 +48,12 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
-import androidx.compose.ui.input.nestedscroll.NestedScrollSource
-import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.platform.LocalScrollCaptureInProgress
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.graphics.shapes.RoundedPolygon
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.predator.wings.cos.CosExperienceActivity
@@ -79,20 +69,23 @@ import com.predator.wings.glass.LiquidGlassStore
 import com.predator.wings.styles.StylesActivity
 import com.predator.wings.styles.StylesStore
 import com.predator.wings.tabs.AboutPredatorPage
+import com.predator.wings.tabs.LabTab
 import com.predator.wings.tabs.LabTabPage
 import com.predator.wings.tabs.LabTabs
-import com.predator.wings.ui.FloatingTabBar
+import com.predator.wings.ui.BentoShape
+import com.predator.wings.ui.BentoTone
 import com.predator.wings.ui.LabTheme
-import com.predator.wings.ui.TabBarClearance
-import com.predator.wings.ui.TabItem
-import com.predator.wings.ui.backdropSource
-import com.predator.wings.ui.rememberBackdrop
-import com.predator.wings.ui.rememberMorphShape
+import com.predator.wings.ui.PredatorBentoTile
+import com.predator.wings.ui.PredatorBentoWideCard
+import com.predator.wings.ui.PredatorQuickJumpTile
+import com.predator.wings.ui.PredatorWingsTopChrome
+import com.predator.wings.ui.SectionHeader
+import com.predator.wings.ui.WingsDestination
 import com.predator.wings.wonderland.WonderlandActivity
 import com.predator.wings.wonderland.WonderlandStore
 import kotlinx.coroutines.launch
 
-/** PredatorWings: PredatorOS 1.0 (Apex) customization hub with Wings Bubble Nav Bar. */
+/** PredatorWings: PredatorOS Apex Bento Command Hub & category customization center. */
 class WingsActivity : ComponentActivity() {
 
     private var requestedTab by mutableStateOf<String?>(null)
@@ -122,6 +115,7 @@ class WingsActivity : ComponentActivity() {
     private fun PredatorWingsHub() {
         var generation by remember { mutableIntStateOf(0) }
         LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { generation++ }
+
         val edgeOn = remember(generation) { EdgeLightingStore.isEnabled(this) }
         val wallpapers = remember(generation) { WonderlandStore.projects(this).size }
         val dexOn = remember(generation) { DexStore.isEnabled(this) }
@@ -133,44 +127,39 @@ class WingsActivity : ComponentActivity() {
         val tabs = LabTabs.all
         val aboutIndex = tabs.size + 1
 
-        // Signature Wings Bubble Nav Bar color palette per tab
-        val tabAccents = listOf(
-            Color(0xFF00897B) to Color(0x2E00897B), // Status: Teal
-            Color(0xFF8E24AA) to Color(0x2E8E24AA), // Lock: Purple
-            Color(0xFF3949AB) to Color(0x2E3949AB), // Gestures: Indigo
-            Color(0xFFD81B60) to Color(0x2ED81B60), // Sound: Pink
-            Color(0xFFEF6C00) to Color(0x2EEF6C00), // System: Amber
-        )
-
-        val items =
-            listOf(
-                TabItem(
-                    R.string.tab_originals,
-                    R.drawable.materialsymbols_ic_science_rounded_filled,
-                    activeColor = Color(0xFF1A73E8),
-                    pillBgColor = Color(0x2E1A73E8),
-                )
-            ) +
-                tabs.mapIndexed { idx, tab ->
-                    val (accent, pill) = tabAccents.getOrElse(idx) {
-                        Color(0xFF1A73E8) to Color(0x2E1A73E8)
-                    }
-                    TabItem(tab.label, tab.icon, activeColor = accent, pillBgColor = pill)
-                } +
+        val destinations =
+            remember(tabs) {
                 listOf(
-                    TabItem(
-                        R.string.tab_about,
-                        R.drawable.ic_predator_emblem,
-                        activeColor = Color(0xFFD93025),
-                        pillBgColor = Color(0x2ED93025),
+                    WingsDestination(
+                        chipLabel = R.string.tab_originals,
+                        pageTitle = R.string.laboratory_title,
+                        pageSubtitle = R.string.tab_originals_subtitle,
+                        icon = R.drawable.ic_predator_emblem,
                     )
-                )
+                ) +
+                    tabs.map { tab ->
+                        WingsDestination(
+                            chipLabel = tab.label,
+                            pageTitle = tab.title,
+                            pageSubtitle = tab.subtitle,
+                            icon = tab.icon,
+                        )
+                    } +
+                    listOf(
+                        WingsDestination(
+                            chipLabel = R.string.tab_about,
+                            pageTitle = R.string.tab_about_title,
+                            pageSubtitle = R.string.about_subtitle,
+                            icon = R.drawable.materialsymbols_ic_verified_rounded_filled,
+                        )
+                    )
+            }
 
         val initialPage = if (requestedTab == TAB_ABOUT) aboutIndex else 0
-        val pager = rememberPagerState(initialPage = initialPage) { items.size }
+        val pager = rememberPagerState(initialPage = initialPage) { destinations.size }
         val scope = rememberCoroutineScope()
-        val backdrop = rememberBackdrop()
-        val listStates = remember { List(items.size) { LazyListState() } }
+        val listStates = remember { List(destinations.size) { LazyListState() } }
+        var jumpTo by remember { mutableIntStateOf(-1) }
 
         LaunchedEffect(requestedTab) {
             if (requestedTab == TAB_ABOUT && pager.currentPage != aboutIndex) {
@@ -178,49 +167,35 @@ class WingsActivity : ComponentActivity() {
             }
         }
 
-        var collapsed by remember { mutableStateOf(false) }
-        val hideOnScroll = remember {
-            object : NestedScrollConnection {
-                override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
-                    if (consumed.y < -12f) collapsed = true else if (consumed.y > 12f) collapsed = false
-                    return Offset.Zero
+        fun navigateTo(target: Int) {
+            if (target == pager.currentPage) return
+            jumpTo = target
+            scope.launch {
+                try {
+                    val from = pager.currentPage
+                    if (target - from > 1) pager.scrollToPage(target - 1)
+                    else if (from - target > 1) pager.scrollToPage(target + 1)
+                    pager.animateScrollToPage(
+                        target,
+                        animationSpec = spring(dampingRatio = 1f, stiffness = 340f),
+                    )
+                } finally {
+                    if (jumpTo == target) jumpTo = -1
                 }
             }
         }
-        LaunchedEffect(pager.currentPage) { collapsed = false }
-        val page = pager.currentPage
-        var jumpTo by remember { mutableIntStateOf(-1) }
 
-        val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
-        val capturing = LocalScrollCaptureInProgress.current
+        val selectedTab = if (jumpTo >= 0) jumpTo else pager.targetPage
+
         Scaffold(
-            modifier =
-                if (capturing) Modifier
-                else Modifier.nestedScroll(scrollBehavior.nestedScrollConnection).nestedScroll(hideOnScroll),
             containerColor = MaterialTheme.colorScheme.surfaceContainer,
             topBar = {
-                LargeFlexibleTopAppBar(
-                    title = {
-                        Text(
-                            when (page) {
-                                0 -> stringResource(R.string.laboratory_title)
-                                aboutIndex -> stringResource(R.string.tab_about_title)
-                                else -> stringResource(tabs[page - 1].title)
-                            }
-                        )
-                    },
-                    subtitle = {
-                        when (page) {
-                            0 -> Text(stringResource(R.string.laboratory_summary))
-                            aboutIndex -> Text(stringResource(R.string.about_subtitle))
-                        }
-                    },
-                    colors =
-                        TopAppBarDefaults.topAppBarColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                            scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer,
-                        ),
-                    scrollBehavior = scrollBehavior,
+                PredatorWingsTopChrome(
+                    destinations = destinations,
+                    selectedIndex = selectedTab,
+                    aboutIndex = aboutIndex,
+                    onSelect = { navigateTo(it) },
+                    onBack = { finish() },
                 )
             },
         ) { padding ->
@@ -228,261 +203,418 @@ class WingsActivity : ComponentActivity() {
                 PaddingValues(
                     start = 16.dp,
                     end = 16.dp,
-                    top = 8.dp,
-                    bottom = padding.calculateBottomPadding() + if (capturing) 0.dp else TabBarClearance,
+                    top = 12.dp,
+                    bottom = padding.calculateBottomPadding() + 24.dp,
                 )
-            Box(Modifier.fillMaxSize()) {
-                HorizontalPager(
-                    state = pager,
-                    modifier =
-                        Modifier.fillMaxSize()
-                            .backdropSource(backdrop)
-                            .padding(top = padding.calculateTopPadding()),
-                    beyondViewportPageCount = 1,
-                ) { index ->
-                    when (index) {
-                        0 -> {
-                            LazyColumn(
-                                state = listStates[0],
-                                contentPadding = listPadding,
-                                verticalArrangement = Arrangement.spacedBy(12.dp),
-                            ) {
-                                item {
-                                    WingsCategoryCard(
-                                        title = stringResource(R.string.edge_lighting_title),
-                                        summary = stringResource(R.string.edge_lighting_entry_summary),
-                                        status =
-                                            stringResource(
-                                                if (edgeOn) R.string.laboratory_status_on
-                                                else R.string.laboratory_status_off
-                                            ),
-                                        active = edgeOn,
-                                        icon = R.drawable.materialsymbols_ic_bolt_rounded_filled,
-                                        restShape = MaterialShapes.Cookie9Sided,
-                                        pressedShape = MaterialShapes.Sunny,
-                                        badgeColor = Color(0xFFEF6C00),
-                                    ) {
-                                        startActivity(Intent(this@WingsActivity, EdgeLightingActivity::class.java))
-                                    }
-                                }
-                                item {
-                                    WingsCategoryCard(
-                                        title = stringResource(R.string.wonderland_title),
-                                        summary = stringResource(R.string.wonderland_entry_summary),
-                                        status =
-                                            resources.getQuantityString(
-                                                R.plurals.laboratory_wallpaper_count,
-                                                wallpapers,
-                                                wallpapers,
-                                            ),
-                                        active = wallpapers > 0,
-                                        icon = R.drawable.materialsymbols_ic_wallpaper_rounded_filled,
-                                        restShape = MaterialShapes.Flower,
-                                        pressedShape = MaterialShapes.SoftBurst,
-                                        badgeColor = Color(0xFF8E24AA),
-                                    ) {
-                                        startActivity(Intent(this@WingsActivity, WonderlandActivity::class.java))
-                                    }
-                                }
-                                item {
-                                    WingsCategoryCard(
-                                        title = stringResource(R.string.dex_title),
-                                        summary = stringResource(R.string.dex_entry_summary),
-                                        status =
-                                            stringResource(
-                                                if (dexOn) R.string.laboratory_status_on
-                                                else R.string.laboratory_status_off
-                                            ),
-                                        active = dexOn,
-                                        icon = R.drawable.materialsymbols_ic_desktop_windows_rounded_filled,
-                                        restShape = MaterialShapes.Slanted,
-                                        pressedShape = MaterialShapes.Pill,
-                                        badgeColor = Color(0xFF00897B),
-                                    ) {
-                                        startActivity(Intent(this@WingsActivity, DexActivity::class.java))
-                                    }
-                                }
-                                item {
-                                    WingsCategoryCard(
-                                        title = stringResource(R.string.liquid_glass_title),
-                                        summary = stringResource(R.string.liquid_glass_entry_summary),
-                                        status =
-                                            stringResource(
-                                                if (glassOn) R.string.laboratory_status_on
-                                                else R.string.laboratory_status_off
-                                            ),
-                                        active = glassOn,
-                                        icon = R.drawable.materialsymbols_ic_water_drop_rounded_filled,
-                                        restShape = MaterialShapes.Gem,
-                                        pressedShape = MaterialShapes.Circle,
-                                        badgeColor = Color(0xFF1A73E8),
-                                    ) {
-                                        startActivity(Intent(this@WingsActivity, LiquidGlassActivity::class.java))
-                                    }
-                                }
-                                item {
-                                    WingsCategoryCard(
-                                        title = stringResource(R.string.cos_title),
-                                        summary = stringResource(R.string.cos_entry_summary),
-                                        status =
-                                            resources.getQuantityString(R.plurals.cos_status, cosParts, cosParts),
-                                        active = cosParts > 0,
-                                        icon = R.drawable.materialsymbols_ic_motion_photos_on_rounded_filled,
-                                        restShape = MaterialShapes.Cookie6Sided,
-                                        pressedShape = MaterialShapes.Oval,
-                                        badgeColor = Color(0xFFD81B60),
-                                    ) {
-                                        startActivity(Intent(this@WingsActivity, CosExperienceActivity::class.java))
-                                    }
-                                }
-                                item {
-                                    WingsCategoryCard(
-                                        title = stringResource(R.string.styles_title),
-                                        summary = stringResource(R.string.styles_entry_summary),
-                                        status =
-                                            resources.getQuantityString(
-                                                R.plurals.styles_status,
-                                                stylesChanged,
-                                                stylesChanged,
-                                            ),
-                                        active = stylesChanged > 0,
-                                        icon = R.drawable.materialsymbols_ic_palette_rounded_filled,
-                                        restShape = MaterialShapes.Clover4Leaf,
-                                        pressedShape = MaterialShapes.Square,
-                                        badgeColor = Color(0xFF3949AB),
-                                    ) {
-                                        startActivity(Intent(this@WingsActivity, StylesActivity::class.java))
-                                    }
-                                }
-                                item {
-                                    WingsCategoryCard(
-                                        title = stringResource(R.string.experiments_title),
-                                        summary = stringResource(R.string.experiments_entry_summary),
-                                        status =
-                                            resources.getQuantityString(
-                                                R.plurals.experiments_status,
-                                                experimentsOn,
-                                                experimentsOn,
-                                            ),
-                                        active = experimentsOn > 0,
-                                        icon = R.drawable.materialsymbols_ic_science_rounded_filled,
-                                        restShape = MaterialShapes.Puffy,
-                                        pressedShape = MaterialShapes.Cookie4Sided,
-                                        badgeColor = Color(0xFFD93025),
-                                    ) {
-                                        startActivity(Intent(this@WingsActivity, ExperimentsActivity::class.java))
-                                    }
-                                }
-                            }
-                        }
-                        aboutIndex -> AboutPredatorPage(listPadding, listStates[aboutIndex])
-                        else -> LabTabPage(tabs[index - 1], listPadding, listStates[index], generation)
+
+            HorizontalPager(
+                state = pager,
+                modifier = Modifier.fillMaxSize().padding(top = padding.calculateTopPadding()),
+                beyondViewportPageCount = 1,
+            ) { index ->
+                when (index) {
+                    0 ->
+                        ApexHubPage(
+                            padding = listPadding,
+                            state = listStates[0],
+                            tabs = tabs,
+                            aboutIndex = aboutIndex,
+                            edgeOn = edgeOn,
+                            wallpapers = wallpapers,
+                            dexOn = dexOn,
+                            glassOn = glassOn,
+                            cosParts = cosParts,
+                            stylesChanged = stylesChanged,
+                            experimentsOn = experimentsOn,
+                            onJumpTab = { navigateTo(it) },
+                        )
+                    aboutIndex -> AboutPredatorPage(listPadding, listStates[aboutIndex])
+                    else -> LabTabPage(tabs[index - 1], listPadding, listStates[index], generation)
+                }
+            }
+        }
+    }
+
+    @Composable
+    private fun ApexHubPage(
+        padding: PaddingValues,
+        state: LazyListState,
+        tabs: List<LabTab>,
+        aboutIndex: Int,
+        edgeOn: Boolean,
+        wallpapers: Int,
+        dexOn: Boolean,
+        glassOn: Boolean,
+        cosParts: Int,
+        stylesChanged: Int,
+        experimentsOn: Int,
+        onJumpTab: (Int) -> Unit,
+    ) {
+        val activeModules =
+            listOf(
+                stylesChanged > 0,
+                glassOn,
+                cosParts > 0,
+                wallpapers > 0,
+                edgeOn,
+                dexOn,
+                experimentsOn > 0,
+            )
+                .count { it }
+
+        val onLabel = stringResource(R.string.laboratory_status_on)
+        val offLabel = stringResource(R.string.laboratory_status_off)
+
+        val stylesStatus =
+            if (stylesChanged > 0) {
+                resources.getQuantityString(
+                    R.plurals.wings_toggle_active_count,
+                    stylesChanged,
+                    stylesChanged,
+                )
+            } else {
+                stringResource(R.string.styles_default)
+            }
+        val cosStatus =
+            if (cosParts > 0) {
+                resources.getQuantityString(R.plurals.wings_toggle_active_count, cosParts, cosParts)
+            } else {
+                offLabel
+            }
+        val wonderlandStatus =
+            if (wallpapers > 0) {
+                resources.getQuantityString(R.plurals.wings_scene_count, wallpapers, wallpapers)
+            } else {
+                stringResource(R.string.wings_none)
+            }
+        val experimentsStatus =
+            if (experimentsOn > 0) {
+                resources.getQuantityString(
+                    R.plurals.wings_toggle_active_count,
+                    experimentsOn,
+                    experimentsOn,
+                )
+            } else {
+                offLabel
+            }
+
+        LazyColumn(state = state, contentPadding = padding) {
+            // PredatorOS Command Hero Banner
+            item {
+                PredatorHeroBanner(
+                    activeModules = activeModules,
+                    onOpenAbout = { onJumpTab(aboutIndex) },
+                )
+            }
+
+            // Section 1: 2x2 Visual Studio Bento Grid
+            item {
+                SectionHeader(stringResource(R.string.wings_section_visual_studio))
+                Column(verticalArrangement = Arrangement.spacedBy(BentoShape.Gap)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(BentoShape.Gap),
+                    ) {
+                        PredatorBentoTile(
+                            title = stringResource(R.string.styles_title),
+                            summary = stringResource(R.string.wings_tile_styles_summary),
+                            status = stylesStatus,
+                            active = stylesChanged > 0,
+                            icon = R.drawable.materialsymbols_ic_palette_rounded_filled,
+                            shape = BentoShape.TopStart,
+                            tone = BentoTone.Primary,
+                            onClick = {
+                                startActivity(Intent(this@WingsActivity, StylesActivity::class.java))
+                            },
+                            modifier = Modifier.weight(1f),
+                        )
+                        PredatorBentoTile(
+                            title = stringResource(R.string.liquid_glass_title),
+                            summary = stringResource(R.string.wings_tile_glass_summary),
+                            status = if (glassOn) onLabel else offLabel,
+                            active = glassOn,
+                            icon = R.drawable.materialsymbols_ic_water_drop_rounded_filled,
+                            shape = BentoShape.TopEnd,
+                            tone = BentoTone.Tertiary,
+                            onClick = {
+                                startActivity(
+                                    Intent(this@WingsActivity, LiquidGlassActivity::class.java)
+                                )
+                            },
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(BentoShape.Gap),
+                    ) {
+                        PredatorBentoTile(
+                            title = stringResource(R.string.cos_title),
+                            summary = stringResource(R.string.wings_tile_cos_summary),
+                            status = cosStatus,
+                            active = cosParts > 0,
+                            icon = R.drawable.materialsymbols_ic_motion_photos_on_rounded_filled,
+                            shape = BentoShape.BottomStart,
+                            tone = BentoTone.Secondary,
+                            onClick = {
+                                startActivity(
+                                    Intent(this@WingsActivity, CosExperienceActivity::class.java)
+                                )
+                            },
+                            modifier = Modifier.weight(1f),
+                        )
+                        PredatorBentoTile(
+                            title = stringResource(R.string.wonderland_title),
+                            summary = stringResource(R.string.wings_tile_wonderland_summary),
+                            status = wonderlandStatus,
+                            active = wallpapers > 0,
+                            icon = R.drawable.materialsymbols_ic_wallpaper_rounded_filled,
+                            shape = BentoShape.BottomEnd,
+                            tone = BentoTone.Primary,
+                            onClick = {
+                                startActivity(
+                                    Intent(this@WingsActivity, WonderlandActivity::class.java)
+                                )
+                            },
+                            modifier = Modifier.weight(1f),
+                        )
                     }
                 }
-                FloatingTabBar(
-                    items = items,
-                    selected = if (jumpTo >= 0) jumpTo else pager.targetPage,
-                    onSelect = { target ->
-                        collapsed = false
-                        jumpTo = target
-                        scope.launch {
-                            try {
-                                val from = pager.currentPage
-                                if (target - from > 1) pager.scrollToPage(target - 1)
-                                else if (from - target > 1) pager.scrollToPage(target + 1)
-                                pager.animateScrollToPage(
-                                    target,
-                                    animationSpec = spring(dampingRatio = 1f, stiffness = 300f),
+            }
+
+            // Section 2: 2+1 Effects & Workspace Bento Cluster
+            item {
+                SectionHeader(stringResource(R.string.wings_section_effects_workspace))
+                Column(verticalArrangement = Arrangement.spacedBy(BentoShape.Gap)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(BentoShape.Gap),
+                    ) {
+                        PredatorBentoTile(
+                            title = stringResource(R.string.edge_lighting_title),
+                            summary = stringResource(R.string.wings_tile_edge_summary),
+                            status = if (edgeOn) onLabel else offLabel,
+                            active = edgeOn,
+                            icon = R.drawable.materialsymbols_ic_bolt_rounded_filled,
+                            shape = BentoShape.TopStart,
+                            tone = BentoTone.Tertiary,
+                            onClick = {
+                                startActivity(
+                                    Intent(this@WingsActivity, EdgeLightingActivity::class.java)
                                 )
-                            } finally {
-                                if (jumpTo == target) jumpTo = -1
+                            },
+                            modifier = Modifier.weight(1f),
+                        )
+                        PredatorBentoTile(
+                            title = stringResource(R.string.dex_title),
+                            summary = stringResource(R.string.wings_tile_dex_summary),
+                            status = if (dexOn) onLabel else offLabel,
+                            active = dexOn,
+                            icon = R.drawable.materialsymbols_ic_desktop_windows_rounded_filled,
+                            shape = BentoShape.TopEnd,
+                            tone = BentoTone.Secondary,
+                            onClick = {
+                                startActivity(Intent(this@WingsActivity, DexActivity::class.java))
+                            },
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                    PredatorBentoWideCard(
+                        title = stringResource(R.string.experiments_title),
+                        summary = stringResource(R.string.wings_tile_experiments_summary),
+                        status = experimentsStatus,
+                        active = experimentsOn > 0,
+                        icon = R.drawable.materialsymbols_ic_tune_rounded_filled,
+                        shape = BentoShape.BottomFull,
+                        tone = BentoTone.Primary,
+                        onClick = {
+                            startActivity(
+                                Intent(this@WingsActivity, ExperimentsActivity::class.java)
+                            )
+                        },
+                    )
+                }
+            }
+
+            // Section 3: 2x3 Quick Category Jump Bento Grid
+            item {
+                SectionHeader(stringResource(R.string.wings_section_categories))
+                val quickItems =
+                    tabs.mapIndexed { idx, tab ->
+                        val groups =
+                            resources.getQuantityString(
+                                R.plurals.wings_section_count,
+                                tab.sections.size,
+                                tab.sections.size,
+                            )
+                        Triple(
+                            stringResource(tab.label),
+                            groups,
+                            Pair(tab.icon, idx + 1),
+                        )
+                    } +
+                        listOf(
+                            Triple(
+                                stringResource(R.string.tab_about),
+                                stringResource(R.string.wings_about_quick_summary),
+                                Pair(
+                                    R.drawable.materialsymbols_ic_verified_rounded_filled,
+                                    aboutIndex,
+                                ),
+                            )
+                        )
+
+                val tones =
+                    listOf(
+                        BentoTone.Primary,
+                        BentoTone.Secondary,
+                        BentoTone.Tertiary,
+                        BentoTone.Primary,
+                        BentoTone.Secondary,
+                        BentoTone.Tertiary,
+                    )
+
+                Column(verticalArrangement = Arrangement.spacedBy(BentoShape.Gap)) {
+                    val rows = quickItems.chunked(2)
+                    rows.forEachIndexed { rowIdx, pair ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(BentoShape.Gap),
+                        ) {
+                            pair.forEachIndexed { colIdx, (title, subtitle, iconAndTarget) ->
+                                val shape =
+                                    when {
+                                        rowIdx == 0 && colIdx == 0 -> BentoShape.TopStart
+                                        rowIdx == 0 && colIdx == 1 -> BentoShape.TopEnd
+                                        rowIdx == rows.lastIndex && colIdx == 0 ->
+                                            BentoShape.BottomStart
+                                        rowIdx == rows.lastIndex && colIdx == 1 ->
+                                            BentoShape.BottomEnd
+                                        else -> BentoShape.MiddleFull
+                                    }
+                                val tone = tones[(rowIdx * 2 + colIdx) % tones.size]
+                                PredatorQuickJumpTile(
+                                    title = title,
+                                    subtitle = subtitle,
+                                    icon = iconAndTarget.first,
+                                    shape = shape,
+                                    tone = tone,
+                                    onClick = { onJumpTab(iconAndTarget.second) },
+                                    modifier = Modifier.weight(1f),
+                                )
                             }
                         }
-                    },
-                    glass = glassOn,
-                    collapsed = collapsed,
-                    onExpand = { collapsed = false },
-                    backdrop = backdrop,
-                    pagePosition =
-                        if (pager.isScrollInProgress && jumpTo < 0) {
-                            { pager.currentPage + pager.currentPageOffsetFraction }
-                        } else null,
+                    }
+                }
+            }
+        }
+    }
+
+    @Composable
+    private fun PredatorHeroBanner(activeModules: Int, onOpenAbout: () -> Unit) {
+        val version = remember { readSystemProp("ro.predator.build.version", "1.0") }
+        val codename = remember { readSystemProp("ro.predator.codename", "Apex").replace('_', ' ') }
+        val statusLine =
+            if (activeModules > 0) {
+                resources.getQuantityString(
+                    R.plurals.wings_hero_active_count,
+                    activeModules,
+                    activeModules,
+                )
+            } else {
+                stringResource(R.string.wings_hero_idle)
+            }
+        val gradient =
+            Brush.linearGradient(
+                listOf(
+                    MaterialTheme.colorScheme.primaryContainer,
+                    MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.7f),
+                )
+            )
+
+        Surface(
+            onClick = onOpenAbout,
+            shape = BentoShape.Standalone,
+            color = MaterialTheme.colorScheme.primaryContainer,
+            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth().background(gradient).padding(18.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(
                     modifier =
-                        Modifier.align(Alignment.BottomCenter)
-                            .padding(bottom = padding.calculateBottomPadding() + 12.dp)
-                            .alpha(if (capturing) 0f else 1f),
+                        Modifier.size(50.dp)
+                            .background(
+                                MaterialTheme.colorScheme.primary,
+                                RoundedCornerShape(15.dp),
+                            ),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_predator_emblem),
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onPrimary,
+                        modifier = Modifier.size(28.dp),
+                    )
+                }
+                Spacer(Modifier.width(14.dp))
+                Column(Modifier.weight(1f)) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Text(
+                            text = stringResource(R.string.predator_os_name),
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                        )
+                        Surface(
+                            shape = RoundedCornerShape(50),
+                            color = MaterialTheme.colorScheme.primary,
+                            contentColor = MaterialTheme.colorScheme.onPrimary,
+                        ) {
+                            Text(
+                                text = "v$version · $codename",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        text = statusLine,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f),
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                Spacer(Modifier.width(6.dp))
+                Icon(
+                    painter =
+                        painterResource(R.drawable.materialsymbols_ic_chevron_right_rounded_filled),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.65f),
+                    modifier = Modifier.size(18.dp),
                 )
             }
         }
     }
 
-    /**
-     * NusantaraWings-inspired 28dp rounded category card with colorful morphing squircle badge
-     * and live feature status pill.
-     */
-    @Composable
-    private fun WingsCategoryCard(
-        title: String,
-        summary: String,
-        status: String,
-        active: Boolean,
-        icon: Int,
-        restShape: RoundedPolygon,
-        pressedShape: RoundedPolygon,
-        badgeColor: Color,
-        onClick: () -> Unit,
-    ) {
-        val interaction = remember { MutableInteractionSource() }
-        val pressed by interaction.collectIsPressedAsState()
-        Surface(
-            onClick = onClick,
-            shape = RoundedCornerShape(28.dp),
-            color = MaterialTheme.colorScheme.surface,
-            interactionSource = interaction,
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
-                Surface(
-                    shape = rememberMorphShape(restShape, pressedShape, pressed),
-                    color = badgeColor,
-                    contentColor = Color.White,
-                    modifier = Modifier.size(72.dp),
-                ) {
-                    Box(contentAlignment = Alignment.Center) {
-                        Icon(
-                            painterResource(icon),
-                            contentDescription = null,
-                            modifier = Modifier.size(32.dp),
-                        )
-                    }
-                }
-                Spacer(Modifier.width(18.dp))
-                Column(Modifier.weight(1f)) {
-                    Text(title, style = MaterialTheme.typography.titleLargeEmphasized)
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        summary,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Spacer(Modifier.height(10.dp))
-                    Surface(
-                        shape = RoundedCornerShape(50),
-                        color =
-                            if (active) badgeColor.copy(alpha = 0.16f)
-                            else MaterialTheme.colorScheme.surfaceContainerHighest,
-                        contentColor =
-                            if (active) badgeColor
-                            else MaterialTheme.colorScheme.onSurfaceVariant,
-                    ) {
-                        Text(
-                            status,
-                            style = MaterialTheme.typography.labelMediumEmphasized,
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
-                        )
-                    }
-                }
-            }
+    private fun readSystemProp(key: String, fallback: String): String {
+        return try {
+            val cls = Class.forName("android.os.SystemProperties")
+            val method = cls.getMethod("get", String::class.java, String::class.java)
+            val value = (method.invoke(null, key, "") as? String).orEmpty()
+            if (value.isNotBlank()) value else fallback
+        } catch (_: Throwable) {
+            fallback
         }
     }
 

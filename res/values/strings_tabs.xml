@@ -4,22 +4,29 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
-    <!-- Tab bar. Short labels so every bubble tab fits cleanly. -->
-    <string name="tab_originals">Apex</string>
+    <!-- Top category rail & page headers -->
+    <string name="tab_originals">Hub</string>
+    <string name="tab_originals_subtitle">Visual studio, effects &amp; quick categories</string>
     <string name="tab_status">Status</string>
     <string name="tab_status_title">Status bar &amp; shade</string>
+    <string name="tab_status_subtitle">Icons, battery, Dynamic Island &amp; notifications</string>
     <string name="tab_lock">Lock</string>
     <string name="tab_lock_title">Lock screen</string>
+    <string name="tab_lock_subtitle">Clock, media art, depth &amp; lock security</string>
     <string name="tab_gestures">Gestures</string>
     <string name="tab_gestures_title">Gestures &amp; buttons</string>
+    <string name="tab_gestures_subtitle">Navigation, screen-off gestures &amp; power button</string>
     <string name="tab_sound">Sound</string>
     <string name="tab_sound_title">Sound &amp; haptics</string>
+    <string name="tab_sound_subtitle">Per-app volume, multi-audio &amp; vibration</string>
     <string name="tab_system">System</string>
     <string name="tab_system_title">Display &amp; system</string>
+    <string name="tab_system_subtitle">Themes, display, battery, performance &amp; spoofing</string>
     <string name="tab_about">About</string>
     <string name="tab_about_title">About PredatorOS</string>
-    <string name="about_subtitle">Build details and project links</string>
+    <string name="about_subtitle">Build snapshot and project links</string>
     <string name="about_hero_tagline">Crafted for speed, clarity, and total control</string>
+    <string name="about_section_snapshot">Build snapshot</string>
     <string name="about_section_system">System information</string>
     <string name="about_section_links">Project &amp; updates</string>
     <string name="about_version_label">PredatorOS version</string>
@@ -30,11 +37,46 @@
     <string name="about_build_date_label">Build date</string>
     <string name="about_security_patch_label">Security patch</string>
     <string name="about_kernel_label">Kernel</string>
-    <string name="about_github_title">PredatorOS on GitHub</string>
-    <string name="about_ota_title">OTA &amp; release highlights</string>
+    <string name="about_github_title">GitHub</string>
+    <string name="about_github_subtitle">Source &amp; repos</string>
+    <string name="about_ota_title">OTA releases</string>
+    <string name="about_ota_subtitle">Updates &amp; changelogs</string>
     <string name="about_unknown">Unknown</string>
     <string name="tab_expand">Show all tabs</string>
     <string name="tab_link_missing">This page isn\'t available in this version of Settings</string>
+
+    <!-- PredatorWings Bento Hub -->
+    <string name="wings_brand_pill" translatable="false">APEX</string>
+    <string name="wings_back_desc">Back</string>
+    <string name="wings_hero_idle">All core systems tuned and ready to customize</string>
+    <plurals name="wings_hero_active_count">
+        <item quantity="one">%d studio module active</item>
+        <item quantity="other">%d studio modules active</item>
+    </plurals>
+    <plurals name="wings_section_count">
+        <item quantity="one">%d group</item>
+        <item quantity="other">%d groups</item>
+    </plurals>
+    <plurals name="wings_toggle_active_count">
+        <item quantity="one">%d on</item>
+        <item quantity="other">%d on</item>
+    </plurals>
+    <plurals name="wings_scene_count">
+        <item quantity="one">%d scene</item>
+        <item quantity="other">%d scenes</item>
+    </plurals>
+    <string name="wings_none">None</string>
+    <string name="wings_section_visual_studio">Visual studio</string>
+    <string name="wings_section_effects_workspace">Effects &amp; workspace</string>
+    <string name="wings_section_categories">Quick categories</string>
+    <string name="wings_tile_styles_summary">Quick Settings, volume &amp; power looks</string>
+    <string name="wings_tile_glass_summary">Light-bending refraction &amp; glass bars</string>
+    <string name="wings_tile_cos_summary">Fluid ColorOS motion &amp; panels</string>
+    <string name="wings_tile_wonderland_summary">Layered 3D tilt parallax scenes</string>
+    <string name="wings_tile_edge_summary">Notification subject rain &amp; glow</string>
+    <string name="wings_tile_dex_summary">Desktop workspace on external displays</string>
+    <string name="wings_tile_experiments_summary">Lock screen, UI &amp; rendering lab tweaks</string>
+    <string name="wings_about_quick_summary">Version &amp; build info</string>
 
     <!-- Status bar & shade -->
     <string name="section_status_bar">Status bar</string>
